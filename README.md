@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StarMap AI — Constellation DIP Detector
 
 **StarMap AI** is a full-stack **Digital Image Processing (DIP)** application built for 3rd-year B.Tech Computer Science / Data Science students. It automatically detects star centroids from uploaded night sky photographs using **OpenCV** and **NumPy**, performs geometric shape matching against an **SQLite** celestial catalog, and generates downloadable PDF reports using **ReportLab**.
@@ -136,3 +137,7 @@ React Web Application will be available at: `http://localhost:5173`
 
 ## 🎓 Academic Note
 This project is designed with a clean, modular structure for easy code walkthroughs, viva explanations, and project demonstrations.
+=======
+# StarMap-AI
+Full-stack Digital Image Processing (DIP) web app that detects stars from night-sky photos, identifies constellations via geometric matching, and exports PDF reports.
+>>>>>>> 0f4c78308760f1026de345df4ee52aca2734156a
