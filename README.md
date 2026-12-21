@@ -1,143 +1,282 @@
-<<<<<<< HEAD
-# StarMap AI — Constellation DIP Detector
+# 🌌 StarMap AI – AI-Powered Constellation Detection & Sky Mapping
 
-**StarMap AI** is a full-stack **Digital Image Processing (DIP)** application built for 3rd-year B.Tech Computer Science / Data Science students. It automatically detects star centroids from uploaded night sky photographs using **OpenCV** and **NumPy**, performs geometric shape matching against an **SQLite** celestial catalog, and generates downloadable PDF reports using **ReportLab**.
+**Discover the universe through Digital Image Processing!**
 
----
+StarMap AI is a full-stack Digital Image Processing (DIP) application that detects stars from uploaded night-sky images and identifies constellations using computer vision and geometric pattern matching.
 
-## 🚀 Key Features
-
-- 🌌 **OpenCV Digital Image Processing Pipeline**:
-  - Grayscale conversion & Gaussian noise suppression.
-  - Morphological Top-Hat opening & adaptive thresholding for light pollution filtering.
-  - Sub-pixel star spatial centroid extraction via OpenCV Image Moments ($M_{00}, M-[10], M-[01]$).
-- 📐 **Geometric Pattern Matching**:
-  - Invariant shape matching against database constellation templates (Orion, Ursa Major, Cassiopeia, Cygnus, Scorpius, Leo).
-  - Normalizes star positions into $[0, 1]$ relative coordinates.
-- 📄 **ReportLab PDF Generation**:
-  - Downloads professional celestial audit reports with annotated star map overlays, detected centroid coordinates, and astronomical lore.
-- 🎨 **Modern Deep-Space React UI**:
-  - Built using React.js (Vite), Tailwind CSS, React Router, and Axios.
-  - Interactive star visualizer canvas with raw vs. annotated toggle modes.
+Built using **Python, OpenCV, FastAPI, React.js, and SQLite**, the application extracts star centroids, compares detected patterns against a celestial catalog, visualizes identified constellations, and generates downloadable PDF reports.
 
 ---
 
-## 📁 Project Architecture & Folder Structure
+## ✨ Key Features
+
+### 1. Digital Image Processing
+- Grayscale image conversion.
+- Gaussian blur for noise reduction.
+- Morphological Top-Hat transformation.
+- Adaptive thresholding for star detection.
+- Star centroid extraction using OpenCV Image Moments.
+
+### 2. Constellation Pattern Matching
+- Geometric matching of detected star patterns.
+- Normalization of star coordinates.
+- Shape similarity comparison against stored constellation templates.
+- Supports reference patterns including Orion, Ursa Major, Cassiopeia, Cygnus, Scorpius, and Leo.
+
+### 3. Interactive Star Visualization
+- Interactive star map visualization.
+- Annotated star detection results.
+- Raw and processed image comparison.
+- Constellation connections and highlighted star positions.
+
+### 4. PDF Report Generation
+- Downloadable celestial reports.
+- Annotated star map overlays.
+- Detected star centroid coordinates.
+- Constellation information and astronomical descriptions.
+
+### 5. Full-Stack Web Application
+- React-based interactive frontend.
+- FastAPI backend.
+- SQLite database integration.
+- REST API communication using Axios.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite, Tailwind CSS |
+| Backend | Python, FastAPI |
+| Image Processing | OpenCV, NumPy |
+| Database | SQLite |
+| API Communication | Axios, REST API |
+| PDF Generation | ReportLab |
+| Routing | React Router |
+
+---
+
+## 📁 Project Structure
 
 ```text
-starmap-ai/
+StarMap-AI/
 │
-├── frontend/                     # React.js SPA Frontend (Vite + Tailwind CSS + Axios)
+├── frontend/
 │   ├── src/
-│   │   ├── components/           # Reusable UI Components (Navbar, Footer, ImageUploader, StarCanvas, ResultCard, HistoryTable)
-│   │   ├── pages/                # Route Pages (Home, Detector, Library, History)
-│   │   ├── services/             # Axios API Service Layer (api.js)
-│   │   ├── App.jsx               # React Router layout setup
-│   │   └── index.css             # Tailwind CSS & glassmorphic styling
-│   └── vite.config.js            # Vite bundler & backend proxy config
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── index.css
+│   ├── package.json
+│   └── vite.config.js
 │
-├── backend/                      # Python FastAPI Backend
+├── backend/
 │   ├── app/
-│   │   ├── api/                  # REST API Endpoints (detect.py, constellations.py, history.py, reports.py)
-│   │   ├── core/                 # Config & paths (config.py)
-│   │   ├── dip/                  # Core OpenCV Processing Engine
-│   │   │   ├── preprocessor.py   # Noise reduction & binarization
-│   │   │   ├── star_detector.py  # Contour detection & centroid moments
-│   │   │   ├── pattern_matcher.py# Procrustes shape similarity matching
-│   │   │   └── visualizer.py     # Drawing cyan stars & gold constellation lines
-│   │   ├── database/             # SQLite connection & query models
-│   │   └── utils/                # ReportLab PDF generator (pdf_generator.py)
-│   ├── main.py                   # FastAPI server entry point
-│   └── requirements.txt          # Backend dependencies
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── dip/
+│   │   │   ├── preprocessor.py
+│   │   │   ├── star_detector.py
+│   │   │   ├── pattern_matcher.py
+│   │   │   └── visualizer.py
+│   │   ├── database/
+│   │   └── utils/
+│   ├── main.py
+│   └── requirements.txt
 │
-├── database/                     # SQLite Database
-│   ├── starmap.db                # SQLite database file
-│   └── seed_data.py              # Initialization & catalog seed script
+├── database/
+│   └── seed_data.py
 │
-├── reports/                      # Generated PDF celestial reports directory
-├── uploads/                      # Uploaded & processed night sky images
-└── README.md                     # Comprehensive project documentation
+├── reports/
+├── uploads/
+└── README.md
 ```
 
 ---
 
-## 🛠️ Installation & Setup Guide
+## ⚙️ Installation & Setup
 
-### 1. Backend Setup (FastAPI & OpenCV)
+### Prerequisites
+
+Make sure you have installed:
+
+- Python 3.10+
+- Node.js and npm
+- Git
+
+### 1. Clone the Repository
 
 ```bash
-# Navigate to backend directory
+git clone https://github.com/priyanshiptdr/StarMap-AI.git
+cd StarMap-AI
+```
+
+### 2. Backend Setup
+
+Navigate to the backend folder:
+
+```bash
 cd backend
+```
 
-# Create & activate Python virtual environment
+Create a virtual environment:
+
+```bash
 python -m venv venv
+```
 
-# On Windows:
+Activate the environment on Windows:
+
+```bash
 .\venv\Scripts\activate
+```
 
-# On Linux/macOS:
-source venv/bin/activate
+Install dependencies:
 
-# Install dependencies
+```bash
 pip install -r requirements.txt
+```
 
-# Run SQLite Database Seed Script (Run once from project root)
+Initialize the database if required:
+
+```bash
 python ../database/seed_data.py
+```
 
-# Start FastAPI dev server
+Start the FastAPI server:
+
+```bash
 uvicorn app.main:app --reload --port 8000
 ```
-FastAPI Interactive API Documentation will be available at: `http://localhost:8000/docs`
 
----
+Backend API documentation:
 
-### 2. Frontend Setup (React.js & Vite)
+http://localhost:8000/docs
+
+### 3. Frontend Setup
+
+Open a new terminal and navigate to the frontend folder:
 
 ```bash
-# Open a new terminal and navigate to frontend directory
 cd frontend
+```
 
-# Install Node dependencies
+Install dependencies:
+
+```bash
 npm install
+```
 
-# Start Vite React development server
+Start the development server:
+
+```bash
 npm run dev
 ```
-React Web Application will be available at: `http://localhost:5173`
+
+Frontend application:
+
+http://localhost:5173
 
 ---
 
-## 🔬 How the DIP Algorithm Works
+## 🔬 Digital Image Processing Workflow
 
-1. **Preprocessing (`preprocessor.py`)**:
-   $$\text{Gray}(x,y) = 0.299R + 0.587G + 0.114B$$
-   A $5 \times 5$ Gaussian Blur eliminates sensor noise. Morphological Top-Hat extraction isolates bright point-sources from non-uniform background haze.
-2. **Star Centroid Extraction (`star_detector.py`)**:
-   Using OpenCV spatial moments $M_{ij} = \sum_x \sum_y x^i y^j I(x,y)$, sub-pixel star centroids $(\bar{x}, \bar{y})$ are computed:
-   $$\bar{x} = \frac{M_{10}}{M_{00}}, \quad \bar{y} = \frac{M_{01}}{M_{00}}$$
-3. **Shape Similarity Matching (`pattern_matcher.py`)**:
-   Extracted centroids are normalized to zero-mean and unit variance, then matched against DB constellation templates using rigid affine rotation and Procrustes distance metrics.
-4. **Annotated Overlay (`visualizer.py`)**:
-   Draws glowing cyan circles around detected stars and connects gold lines for matched constellation stars.
+StarMap AI uses a multi-stage image processing pipeline.
+
+### Step 1: Image Preprocessing
+
+The uploaded night-sky image is converted into grayscale and processed using Gaussian blur to reduce noise.
+
+Grayscale conversion:
+
+\[
+Gray(x,y)=0.299R+0.587G+0.114B
+\]
+
+Morphological Top-Hat transformation helps isolate bright stars from uneven background illumination.
+
+### Step 2: Star Detection and Centroid Extraction
+
+OpenCV detects star regions and calculates their spatial moments.
+
+The centroid coordinates are calculated using:
+
+\[
+\bar{x}=\frac{M_{10}}{M_{00}}
+\]
+
+\[
+\bar{y}=\frac{M_{01}}{M_{00}}
+\]
+
+These coordinates represent the approximate center of each detected star region.
+
+### Step 3: Constellation Pattern Matching
+
+Detected star coordinates are normalized and compared with reference constellation templates.
+
+Geometric similarity techniques are used to identify matching star patterns.
+
+### Step 4: Visualization and Reporting
+
+The application generates annotated star maps highlighting detected stars and matched constellation patterns.
+
+The results can also be exported as PDF reports.
 
 ---
 
-## 📡 API Endpoints Summary
+## 📡 API Endpoints
 
 | Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/api/detect` | Upload image, run OpenCV DIP pipeline, store result in SQLite |
-| `GET` | `/api/constellations` | Get reference constellation catalog from SQLite |
-| `GET` | `/api/constellations/{id}` | Get astronomical details for a specific constellation |
-| `GET` | `/api/history` | List all historical scan detection logs |
-| `DELETE` | `/api/history/{id}` | Delete a scan record from database |
-| `GET` | `/api/reports/{id}/download` | Generate & download ReportLab PDF celestial report |
+|---|---|---|
+| POST | `/api/detect` | Upload and process a sky image |
+| GET | `/api/constellations` | Retrieve constellation catalog |
+| GET | `/api/constellations/{id}` | Retrieve constellation details |
+| GET | `/api/history` | Retrieve detection history |
+| DELETE | `/api/history/{id}` | Delete a detection record |
+| GET | `/api/reports/{id}/download` | Download PDF report |
 
 ---
 
-## 🎓 Academic Note
-This project is designed with a clean, modular structure for easy code walkthroughs, viva explanations, and project demonstrations.
-=======
-# StarMap-AI
-Full-stack Digital Image Processing (DIP) web app that detects stars from night-sky photos, identifies constellations via geometric matching, and exports PDF reports.
->>>>>>> 0f4c78308760f1026de345df4ee52aca2734156a
+## 🎯 Project Objectives
+
+- Apply Digital Image Processing concepts to astronomical images.
+- Detect star locations using computer vision.
+- Explore geometric pattern recognition.
+- Build a complete full-stack application.
+- Generate visual and downloadable detection reports.
+
+---
+
+## 🚀 Future Enhancements
+
+- Integration with larger astronomical star catalogs.
+- Improved constellation recognition accuracy.
+- Real-time sky image processing.
+- Advanced star classification techniques.
+- Interactive celestial map exploration.
+- Support for more constellations.
+
+---
+
+## 🎓 Academic Project
+
+StarMap AI is developed as an academic project for understanding and implementing Digital Image Processing concepts through a practical full-stack application.
+
+**Project Focus:** Digital Image Processing, Computer Vision, Geometric Pattern Matching, and Full-Stack Development.
+
+---
+
+## 👩‍💻 Author
+
+**Priyanshi Patidar**
+
+GitHub: [@priyanshiptdr](https://github.com/priyanshiptdr)
+
+**Project:** [StarMap AI](https://github.com/priyanshiptdr/StarMap-AI)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
